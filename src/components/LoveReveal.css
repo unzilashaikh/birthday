@@ -1,0 +1,167 @@
+.love-reveal {
+  margin-top: 0.25rem;
+}
+
+.love-reveal__anim {
+  opacity: 0;
+  animation: love-fade-up 0.7s ease forwards;
+}
+
+.love-reveal__anim--1 { animation-delay: 0.1s; }
+.love-reveal__anim--2 { animation-delay: 0.35s; }
+.love-reveal__anim--3 { animation-delay: 0.6s; }
+.love-reveal__anim--4 { animation-delay: 0.95s; }
+.love-reveal__anim--5 { animation-delay: 1.2s; }
+.love-reveal__anim--6 { animation-delay: 1.45s; }
+
+@keyframes love-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.love-reveal__heart-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.love-reveal__heart {
+  font-size: 3rem;
+  display: inline-block;
+  animation: heart-beat 1.2s ease-in-out infinite;
+  filter: drop-shadow(0 4px 12px rgba(255, 107, 157, 0.35));
+}
+
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+}
+
+.love-reveal__spark {
+  position: absolute;
+  font-size: 0.85rem;
+  animation: spark-twinkle 1.5s ease-in-out infinite;
+}
+
+.love-reveal__spark--1 { top: 0; right: -10px; animation-delay: 0s; }
+.love-reveal__spark--2 { top: 20px; left: -14px; animation-delay: 0.4s; }
+.love-reveal__spark--3 { bottom: 4px; right: -6px; animation-delay: 0.8s; }
+
+@keyframes spark-twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.love-reveal__title {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(1.15rem, 4vw, 1.4rem);
+  color: #ff6b9d;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.love-letter {
+  text-align: left;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(145deg, #fff9fb, #fff0f5);
+  border: 2px solid rgba(255, 182, 193, 0.55);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  position: relative;
+}
+
+.love-letter::before {
+  content: '💌';
+  position: absolute;
+  top: -12px;
+  right: 14px;
+  font-size: 1.3rem;
+}
+
+.love-letter__greeting {
+  font-family: 'Pacifico', cursive;
+  font-size: 0.95rem;
+  color: #ff85a2;
+  margin-bottom: 0.6rem;
+}
+
+.love-letter__body {
+  font-size: 0.82rem;
+  color: #a07088;
+  line-height: 1.75;
+  margin-bottom: 0.5rem;
+}
+
+.love-letter__sign {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #dda0dd;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  text-align: right;
+}
+
+.love-reveal__promises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.love-promise {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #c97b96;
+  padding: 0.4rem 0.75rem;
+  background: rgba(255, 228, 236, 0.7);
+  border: 1px solid rgba(255, 182, 193, 0.5);
+  border-radius: 999px;
+}
+
+.hug-btn {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.65rem 1.5rem;
+  border: 2px solid #ffb6c1;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #ff6b9d;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(255, 107, 157, 0.15);
+  transition: transform 0.2s ease, background 0.2s ease;
+  margin-bottom: 0.65rem;
+}
+
+.hug-btn:hover {
+  transform: scale(1.06);
+  background: #fff5f8;
+}
+
+.hug-btn:active {
+  transform: scale(0.96);
+}
+
+.love-reveal__hug-msg {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ff85a2;
+  margin-bottom: 0.5rem;
+  animation: love-fade-up 0.4s ease forwards;
+}
+
+.love-reveal__footer-note {
+  font-size: 0.78rem;
+  color: #dda0dd;
+  font-weight: 600;
+}

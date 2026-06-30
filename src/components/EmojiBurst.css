@@ -1,0 +1,27 @@
+.emoji-burst-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.emoji-burst__item {
+  position: absolute;
+  animation: burst-pop 1.2s ease-out forwards;
+}
+
+@keyframes burst-pop {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4) rotate(20deg) translateY(-30px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.6) rotate(-30deg) translateY(-120px);
+    opacity: 0;
+  }
+}
