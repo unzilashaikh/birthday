@@ -1,0 +1,270 @@
+.cake-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.5rem 0;
+  perspective: 1000px;
+}
+
+.cake-wrapper {
+  position: relative;
+  cursor: pointer;
+  padding: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.cake-wrapper:hover {
+  transform: scale(1.03);
+}
+
+.sparkles-container {
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.sparkle-particle {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: floatSparkle 1.5s ease-out forwards;
+}
+
+.p1 { top: 10%; left: 20%; animation-delay: 0.1s; }
+.p2 { top: 5%; right: 25%; animation-delay: 0.2s; }
+.p3 { bottom: 20%; left: 15%; animation-delay: 0.3s; }
+
+@keyframes floatSparkle {
+  0% { transform: translateY(0) scale(0); opacity: 0; }
+  50% { opacity: 1; transform: translateY(-30px) scale(1.5); }
+  100% { transform: translateY(-60px) scale(1); opacity: 0; }
+}
+
+.cake-3d {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Candles */
+.candles-row {
+  display: flex;
+  gap: 24px;
+  margin-bottom: -5px;
+  z-index: 10;
+}
+
+.candle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wick {
+  width: 3px;
+  height: 8px;
+  background: #334155;
+  border-radius: 2px;
+}
+
+.candle-body {
+  width: 14px;
+  height: 38px;
+  background: linear-gradient(90deg, #ff7e5f, #feb47b);
+  border-radius: 4px;
+  box-shadow: inset -2px 0 4px rgba(0,0,0,0.2);
+}
+
+.candle:nth-child(2) .candle-body {
+  background: linear-gradient(90deg, #a18cd1, #fbc2eb);
+}
+
+.candle:nth-child(3) .candle-body {
+  background: linear-gradient(90deg, #84fab0, #8fd3f4);
+}
+
+.flame {
+  position: absolute;
+  top: -24px;
+  width: 16px;
+  height: 24px;
+  background: radial-gradient(ellipse at bottom, #ffe600 0%, #ff5e00 60%, transparent 100%);
+  border-radius: 50% 50% 35% 35%;
+  animation: flicker 0.6s infinite alternate ease-in-out;
+  transform-origin: center bottom;
+  box-shadow: 0 0 15px #ff5e00, 0 0 30px #ffe600;
+}
+
+.flame-core {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 10px;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+@keyframes flicker {
+  0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+  50% { transform: scale(1.15) rotate(2deg); opacity: 1; }
+  100% { transform: scale(0.9) rotate(-1deg); opacity: 0.85; }
+}
+
+.smoke {
+  position: absolute;
+  top: -20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.smoke-puff {
+  width: 12px;
+  height: 12px;
+  background: rgba(226, 232, 240, 0.7);
+  border-radius: 50%;
+  animation: smokeRise 1.2s ease-out forwards;
+}
+
+.s2 {
+  animation-delay: 0.2s;
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes smokeRise {
+  0% { transform: translateY(0) scale(0.5); opacity: 0.8; }
+  100% { transform: translateY(-40px) scale(2); opacity: 0; }
+}
+
+/* Cake Layers */
+.cake-layer {
+  width: 220px;
+  position: relative;
+  border-radius: 12px 12px 6px 6px;
+  box-shadow: inset 0 -4px 6px rgba(0,0,0,0.15), 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.layer-top {
+  height: 45px;
+  background: linear-gradient(180deg, #ff9a9e 0%, #fecfef 100%);
+  width: 170px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.icing {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 15px;
+  background: #ffffff;
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  justify-content: space-around;
+}
+
+.drip {
+  width: 16px;
+  height: 18px;
+  background: #ffffff;
+  border-radius: 0 0 10px 10px;
+  margin-top: 10px;
+}
+
+.cream-dots {
+  position: relative;
+  z-index: 6;
+  margin-top: 16px;
+  display: flex;
+  gap: 24px;
+}
+
+.cream-dot {
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.layer-mid {
+  height: 50px;
+  background: linear-gradient(180deg, #a18cd1 0%, #fbc2eb 100%);
+  width: 210px;
+  z-index: 4;
+  margin-top: -4px;
+}
+
+.frosting-line {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.7);
+  margin-top: 20px;
+}
+
+.layer-bottom {
+  height: 55px;
+  background: linear-gradient(180deg, #ff7e5f 0%, #feb47b 100%);
+  width: 250px;
+  z-index: 3;
+  margin-top: -4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cute-pattern {
+  display: flex;
+  gap: 36px;
+}
+
+.pattern-dot {
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+}
+
+.cake-plate {
+  width: 280px;
+  height: 16px;
+  background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 100%);
+  border-radius: 50%;
+  margin-top: -4px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* Blow Button */
+.cake-actions {
+  margin-top: 1.5rem;
+}
+
+.blow-btn {
+  background: linear-gradient(135deg, #ff2a85 0%, #8b5cf6 100%);
+  color: #ffffff;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255, 42, 133, 0.4);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.blow-btn:hover {
+  transform: translateY(-3deg) scale(1.03);
+  box-shadow: 0 10px 25px rgba(255, 42, 133, 0.6);
+}
+
+.blow-btn.blown {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}

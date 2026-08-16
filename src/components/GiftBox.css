@@ -1,0 +1,143 @@
+.gift-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 3rem 0;
+}
+
+.gift-heading {
+  font-size: 1.5rem;
+  color: #ffd700;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+.gift-subtext {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  margin-bottom: 1.5rem;
+}
+
+.gift-box {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  cursor: pointer;
+  perspective: 600px;
+  transition: transform 0.3s ease;
+}
+
+.gift-box:hover {
+  transform: scale(1.05);
+}
+
+.gift-body {
+  position: absolute;
+  bottom: 0;
+  width: 140px;
+  height: 110px;
+  background: linear-gradient(135deg, #ff2a85, #d946ef);
+  border-radius: 8px;
+  box-shadow: 0 12px 25px rgba(255, 42, 133, 0.4);
+  display: flex;
+  justify-content: center;
+}
+
+.body-ribbon {
+  width: 26px;
+  height: 100%;
+  background: linear-gradient(180deg, #ffd700, #f59e0b);
+}
+
+.gift-lid {
+  position: absolute;
+  top: 10px;
+  left: -5px;
+  width: 150px;
+  height: 30px;
+  background: linear-gradient(135deg, #f43f5e, #ff2a85);
+  border-radius: 6px;
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.lid-ribbon {
+  width: 26px;
+  height: 100%;
+  background: linear-gradient(180deg, #ffd700, #f59e0b);
+}
+
+.bow {
+  position: absolute;
+  top: -16px;
+  display: flex;
+  gap: 2px;
+}
+
+.bow-left, .bow-right {
+  width: 22px;
+  height: 18px;
+  background: #ffd700;
+  border-radius: 50% 50% 0 50%;
+  transform: rotate(-30deg);
+}
+
+.bow-right {
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(30deg);
+}
+
+.gift-box.opened .gift-lid {
+  transform: translateY(-80px) rotate(-20deg) scale(0.9);
+  opacity: 0.8;
+}
+
+/* Surprise Pop */
+.surprise-pop {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  z-index: 30;
+}
+
+.animate-pop-up {
+  animation: popUpCard 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popUpCard {
+  0% { transform: translate(-50%, 40px) scale(0.2); opacity: 0; }
+  100% { transform: translate(-50%, -80px) scale(1); opacity: 1; }
+}
+
+.surprise-card {
+  background: rgba(15, 23, 42, 0.95);
+  border: 2px solid #ffd700;
+  padding: 1.5rem;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 215, 0, 0.4);
+}
+
+.surprise-card h4 {
+  color: #ffd700;
+  margin: 0.5rem 0;
+  font-size: 1.2rem;
+}
+
+.surprise-card p {
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.gift-emojis {
+  font-size: 1.4rem;
+  letter-spacing: 5px;
+}
